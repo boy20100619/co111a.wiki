@@ -1,0 +1,46 @@
+# 從 RISC-V 處理器到 UNIX 作業系統 閱讀心得
+## RISC-V 處理器
+RISC-V是一種開源指令集架構（ISA），由2010年始於加州大學柏克萊分校，RISC-V的設計遵循RISC(精簡指令集電腦)使得處理器能夠快速地執行指令，可以在各種不同的計算設備上使用，包括嵌入式系統、移動設備、大型服務器和超級電腦。
+
+RISC-V的主要優點在於它是開源的。這意味著任何人都可以免費使用和修改RISC-V的設計，並且可以在商業產品中製造和銷售RISC-V晶片和軟體而不需要支付任何專利費用。
+
+官網提供完整的開發支援，包含架構文件、編譯器、軟體開發工具，有各種豐富的相關資源。
+***
+RISC-V 官網 -- [https://riscv.org/](https://riscv.org/)
+
+軟體 -- [https://riscv.org/exchange/software](https://riscv.org/exchange/?_sft_exchange_category=software)
+
+開發板 -- [https://riscv.org/exchange/board,hardware](https://riscv.org/exchange/?_sft_exchange_category=board,hardware)
+
+處理器原始碼 -- [https://riscv.org/exchange/?_sft_exchange_category=core,cores](https://riscv.org/exchange/core,cores)
+
+技術手冊 -- [https://riscv.org/technical/specifications/](https://riscv.org/technical/specifications/)
+***
+## 優點
+* 指令集因為位於硬體和軟體之間，所以是電腦主要的溝通橋梁，因此如果有一個設計良好的指令集是開源而且可以被任何人使用的，就可以讓更多的資源能夠重複利用，而大大的減少軟體的成本。
+* 指令集的設計考慮了小型、快速、低功耗，電路複雜度降低，可以容易拉高CPU主頻，提升運算量。
+* 除了基本的指令之外，RISC-V还定義了一些可選的擴展指令，可以根據需要使用。
+## RISC-V 處理器的架構
+RISC-V 處理器包含了32個整數暫存器，若附加浮點運算單元則會再多32個浮點暫存器。
+暫存器是處理器中的小型記憶體，用於儲存計算過程中使用的數據。
+![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/registers.png)
+一般暫存器會有一些比較容易記得的別名(ABI Name)，例如上表中的：
+
+x0的別名為Zero，因為此暫存器為唯讀，其值永遠為0
+
+x1的別名為ra，為return address的意思，用來儲存返回位址
+
+x2的別名為sp，指的是堆疊暫存器(stack pointer)
+
+而有些暫存器別名為同一個群，例如t1-t6是臨時變數暫存器。a0-a7 為參數暫存器。
+
+除外還有一個獨立暫存器PC (Program Counter)，不屬於RISC-V的x0-x31，不能透過一般指令存取，要用auipc特殊指令
+
+***
+
+### Control Status Registers (CSR)
+
+控制暫存器CSR，定義每個區域用於存儲不同的信息。例如：cycleh用於存儲狀態與控制信息、instret存儲指令計數器的值、time存儲系統時間的值等等。
+
+![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/csr1.png)
+
