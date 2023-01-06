@@ -44,7 +44,7 @@ x2的別名為sp，指的是堆疊暫存器(stack pointer)
 
 ![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/csr1.png)
 
-### 參考資料
+# 參考資料
 * https://zh.wikipedia.org/zh-tw/RISC-V
 * [chatGPT](https://chat.openai.com/chat)
 * https://github.com/riscv2os/riscv2os/wiki
