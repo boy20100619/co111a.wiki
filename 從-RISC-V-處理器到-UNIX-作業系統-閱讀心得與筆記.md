@@ -12,7 +12,7 @@ RISC-V 官網 -- [https://riscv.org/](https://riscv.org/)
 
 開發板 -- [https://riscv.org/exchange/board,hardware](https://riscv.org/exchange/?_sft_exchange_category=board,hardware)
 
-處理器原始碼 -- [https://riscv.org/exchange/?_sft_exchange_category=core,cores](https://riscv.org/exchange/core,cores)
+處理器原始碼 -- [https://riscv.org/exchange/core,cores](https://riscv.org/exchange/?_sft_exchange_category=core,cores)
 
 技術手冊 -- [https://riscv.org/technical/specifications/](https://riscv.org/technical/specifications/)
 ***
