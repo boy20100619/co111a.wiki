@@ -20,7 +20,7 @@ RISC-V 官網 -- [https://riscv.org/](https://riscv.org/)
 * 指令集因為位於硬體和軟體之間，所以是電腦主要的溝通橋梁，因此如果有一個設計良好的指令集是開源而且可以被任何人使用的，就可以讓更多的資源能夠重複利用，而大大的減少軟體的成本。
 * 指令集的設計考慮了小型、快速、低功耗，電路複雜度降低，可以容易拉高CPU主頻，提升運算量。
 * 除了基本的指令之外，RISC-V还定義了一些可選的擴展指令，可以根據需要使用。
-## RISC-V 處理器的架構
+## 二、RISC-V 處理器的架構
 RISC-V 處理器包含了32個整數暫存器，若附加浮點運算單元則會再多32個浮點暫存器。
 暫存器是處理器中的小型記憶體，用於儲存計算過程中使用的數據。
 ![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/registers.png)
@@ -44,7 +44,7 @@ x2的別名為sp，指的是堆疊暫存器(stack pointer)
 
 ![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/csr1.png)
 
-## 二、指令集與指令格式
+## 三、指令集與指令格式
 RISC-V的指令集可分為很多群，其中最基礎的為RV32I整數指令集，它的名稱來自於指令的位元組數（32位）和指令的類型（I為整數指令）。
 
 若是要加入整數乘除法，則會使用RV32IM來表示 (RV32IM = RV32I + RV32M)，其中M代表乘法和除法。詳細規則如下：
@@ -56,7 +56,10 @@ RISC-V的指令集可分為很多群，其中最基礎的為RV32I整數指令集
 * RV32B：資料壓縮指令。
 * RV32V：向量擴展（SIMD）指令
 * RV32G：包括了RV32I、RV32M、RV32A、RV32F、RV32D。也就是包含整數、乘除、原子、浮點 的組合
+***
 ### 指令格式
+
+
 # 參考資料
 * https://zh.wikipedia.org/zh-tw/RISC-V
 * [chatGPT](https://chat.openai.com/chat)
