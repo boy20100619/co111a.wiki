@@ -50,15 +50,28 @@ RISC-V的指令集可分為很多群，其中最基礎的為RV32I整數指令集
 若是要加入整數乘除法，則會使用RV32IM來表示 (RV32IM = RV32I + RV32M)，其中M代表乘法和除法。詳細規則如下：
 * RV32I：基础整数指令集 (固定不變了)
 * RV32M：乘法和除法
-* RV32F：32位浮點數運算（和 RV32D:64位浮點數運算）
+* RV32F：單精確度浮點數運算（和 RV32D:雙精確度浮點數運算）
 * RV32A：原子操作的AMO（Atomic Memory Operation）指令
-* RV32C：可选的压缩扩展 (對應 32 位元的 RV32G)
-* RV32B：資料壓縮指令。
+* RV32C：可選的壓縮指令擴展 (對應 32 位元的 RV32G)
+* RV32B：位元運算擴展。
 * RV32V：向量擴展（SIMD）指令
-* RV32G：包括了RV32I、RV32M、RV32A、RV32F、RV32D。也就是包含整數、乘除、原子、浮點 的組合
+* RV32G：包括了RV32I、RV32M、RV32A、RV32F、RV32D。也就是包含整數、乘除、原子、浮點的組合
 ***
 ### 指令格式
+RISC-V 的指令格式共有六種，分別為R-type、I-type、S-type、B-type、U-type和J-type。
+![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/riscv_format32_2.png)
+* R型指令：通常用于執行算術和邏輯運算
+* I型指令：通常用于執行算術和邏輯運算以及加載和存儲操作
+* S型指令：通常用于執行存储操作(store operations)
+* B型指令：通常用于執行分支操作(branching operations)
+* U型指令：通常用于無符號整數的算術和邏輯運算
+* J型指令：通常用于執行跳轉操作(jump operations)
+opcode代表操作碼，rd代表目的地暫存器，rs1和rs2代表源暫存器，funct7和funct3代表功能碼。
 
+其中立即值(imm)會分成不同區塊，像是 S-Type 分為 imm[4:0]+imm[11:5]，而B型和J型則區分成更多，這是為了考慮相容與擴充性的問題。
+***
+
+### 假指令
 
 # 參考資料
 * https://zh.wikipedia.org/zh-tw/RISC-V
