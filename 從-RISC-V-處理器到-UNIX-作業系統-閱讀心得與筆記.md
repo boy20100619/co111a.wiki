@@ -56,6 +56,12 @@ RISC-V的指令集可分為很多群，其中最基礎的為RV32I整數指令集
 * RV32B：位元運算擴展。
 * RV32V：向量擴展（SIMD）指令。
 * RV32G：包括了RV32I、RV32M、RV32A、RV32F、RV32D。也就是包含整數、乘除、原子、浮點的組合。
+
+下圖表示目前各RISC-V指令集是否已經被凍結：
+
+![](https://github.com/boy20100619/co111a/blob/main/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202023-01-07%20205000.png)
+
+[來源:RISC-V - 維基百科，自由的百科全書](https://zh.wikipedia.org/wiki/RISC-V#%E6%8C%87%E4%BB%A4%E5%AD%90%E9%9B%86)
 ***
 ### 指令格式
 RISC-V 的指令格式共有六種，分別為R-type、I-type、S-type、B-type、U-type和J-type。
@@ -75,6 +81,7 @@ opcode代表操作碼，rd代表目的地暫存器，rs1和rs2代表源暫存器
 例如在RISC-V 指令集中，沒有 mv（move）指令，但可以使用 addi（add immediate）指令來執行類似的功能。
 
 因為暫存器x0永遠為0，可以藉由addi指令將源暫存器(rs)的內容加上0複製到目的地暫存器(rd)，因此addi rd, rs, 0會等同於mv rd, rs。
+
 ![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/pseudo2.png)
 
 # 參考資料
