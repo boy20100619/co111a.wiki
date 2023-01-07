@@ -50,12 +50,12 @@ RISC-V的指令集可分為很多群，其中最基礎的為RV32I整數指令集
 若是要加入整數乘除法，則會使用RV32IM來表示 (RV32IM = RV32I + RV32M)，其中M代表乘法和除法。詳細規則如下：
 * RV32I：基础整数指令集 (固定不變了)
 * RV32M：乘法和除法
-* RV32F：單精確度浮點數運算（和 RV32D:雙精確度浮點數運算）
-* RV32A：原子操作的AMO（Atomic Memory Operation）指令
-* RV32C：可選的壓縮指令擴展 (對應 32 位元的 RV32G)
+* RV32F：單精確度浮點數運算（和 RV32D:雙精確度浮點數運算）。
+* RV32A：原子操作的AMO（Atomic Memory Operation）指令。
+* RV32C：可選的壓縮指令擴展 (對應 32 位元的 RV32G)。
 * RV32B：位元運算擴展。
-* RV32V：向量擴展（SIMD）指令
-* RV32G：包括了RV32I、RV32M、RV32A、RV32F、RV32D。也就是包含整數、乘除、原子、浮點的組合
+* RV32V：向量擴展（SIMD）指令。
+* RV32G：包括了RV32I、RV32M、RV32A、RV32F、RV32D。也就是包含整數、乘除、原子、浮點的組合。
 ***
 ### 指令格式
 RISC-V 的指令格式共有六種，分別為R-type、I-type、S-type、B-type、U-type和J-type。
@@ -72,6 +72,10 @@ opcode代表操作碼，rd代表目的地暫存器，rs1和rs2代表源暫存器
 ***
 
 ### 假指令
+例如在RISC-V 指令集中，沒有 mv（move）指令，但可以使用 addi（add immediate）指令來執行類似的功能。
+
+因為暫存器x0永遠為0，可以藉由addi指令將源暫存器(rs)的內容加上0複製到目的地暫存器(rd)，因此addi rd, rs, 0會等同於mv rd, rs。
+![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/pseudo2.png)
 
 # 參考資料
 * https://zh.wikipedia.org/zh-tw/RISC-V
