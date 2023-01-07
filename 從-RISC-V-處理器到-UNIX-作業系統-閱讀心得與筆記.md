@@ -1,5 +1,5 @@
 # 筆記整理
-## RISC-V 處理器
+## 一、RISC-V 處理器
 RISC-V是一種開源指令集架構（ISA），由2010年始於加州大學柏克萊分校，RISC-V的設計遵循RISC(精簡指令集電腦)使得處理器能夠快速地執行指令，可以在各種不同的計算設備上使用，包括嵌入式系統、移動設備、大型服務器和超級電腦。
 
 RISC-V的主要優點在於它是開源的。這意味著任何人都可以免費使用和修改RISC-V的設計，並且可以在商業產品中製造和銷售RISC-V晶片和軟體而不需要支付任何專利費用。
@@ -16,7 +16,7 @@ RISC-V 官網 -- [https://riscv.org/](https://riscv.org/)
 
 技術手冊 -- [https://riscv.org/technical/specifications/](https://riscv.org/technical/specifications/)
 ***
-## 優點
+### 優點
 * 指令集因為位於硬體和軟體之間，所以是電腦主要的溝通橋梁，因此如果有一個設計良好的指令集是開源而且可以被任何人使用的，就可以讓更多的資源能夠重複利用，而大大的減少軟體的成本。
 * 指令集的設計考慮了小型、快速、低功耗，電路複雜度降低，可以容易拉高CPU主頻，提升運算量。
 * 除了基本的指令之外，RISC-V还定義了一些可選的擴展指令，可以根據需要使用。
@@ -44,6 +44,19 @@ x2的別名為sp，指的是堆疊暫存器(stack pointer)
 
 ![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/csr1.png)
 
+## 二、指令集與指令格式
+RISC-V的指令集可分為很多群，其中最基礎的為RV32I整數指令集，它的名稱來自於指令的位元組數（32位）和指令的類型（I為整數指令）。
+
+若是要加入整數乘除法，則會使用RV32IM來表示 (RV32IM = RV32I + RV32M)，其中M代表乘法和除法。詳細規則如下：
+* RV32I：基础整数指令集 (固定不變了)
+* RV32M：乘法和除法
+* RV32F：32位浮點數運算（和 RV32D:64位浮點數運算）
+* RV32A：原子操作的AMO（Atomic Memory Operation）指令
+* RV32C：可选的压缩扩展 (對應 32 位元的 RV32G)
+* RV32B：資料壓縮指令。
+* RV32V：向量擴展（SIMD）指令
+* RV32G：包括了RV32I、RV32M、RV32A、RV32F、RV32D。也就是包含整數、乘除、原子、浮點 的組合
+### 指令格式
 # 參考資料
 * https://zh.wikipedia.org/zh-tw/RISC-V
 * [chatGPT](https://chat.openai.com/chat)
